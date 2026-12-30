@@ -8,7 +8,7 @@ Current version: 1.4
 
 ## Setup
 
-You'll need Node 20 or later, a GitHub account and a free Supabase account.
+You'll need Node 24.11.1 or later, a GitHub account and a free Supabase account.
 
 1. Install dependencies:
 
@@ -20,12 +20,14 @@ You'll need Node 20 or later, a GitHub account and a free Supabase account.
 
 3. In your Supabase project, open **SQL Editor**, create a new query, paste in the contents of `setup.sql` and run it.
 
-4. Copy `.env.example` to `.env.local` and fill in the three values from **Project Settings > API Keys** in Supabase:
+4. Copy `.env.example` to `.env.local` and fill in the five enviroment values from **Project Settings > API Keys** in Supabase:
 
    - `NEXT_PUBLIC_SUPABASE_URL`: your project URL
    - `NEXT_PUBLIC_SUPABASE_ANON_KEY`: the publishable (anon) key
    - `SUPABASE_SERVICE_ROLE_KEY`: the secret (service role) key
-
+   - `RESEND_API_KEY`: your Resend API key for sending emails.
+   - `CRON_SECRET`: a secret used to authenticate requests to the overdue-reminders API.
+   
 5. Create the test clients and their documents:
 
    ```
@@ -69,4 +71,31 @@ setup.sql         database tables and access rules
 
 ## Contact
 
-Priya Shah, Operations Manager at the firm. newcastle1994!!
+Priya Shah, Operations Manager at the firm.
+
+## SMS Reminder Feasibility
+
+### Provider
+Twilio was considered as a potential SMS provider because it provides an API that can be integrated into an existing Next.js application.
+
+### Requirements
+- Twilio account.
+- Account SID.
+- Auth Token.
+- Twilio phone number capable of sending SMS.
+- Environment variables to securely store credentials.
+
+### Client Data
+Client phone numbers would need to be stored in client records its own column, within Supabase.
+
+### Consent and Opt-Out
+Clients should ideally explicitly agree to receive SMS reminders for privacy purposes. The system would also need to support opt-outs so clients can stop receiving messages if they wish.
+
+### Costs
+Twilio charges for sending SMS messages. Costs would vary on message volume and destination.
+
+### Implementation Approach
+The existing overdue-document process could be extended to identify clients with overdue documents and trigger SMS reminders through the Twilio API.
+
+### Limitations
+SMS functionality has not been implemented. A Twilio account, credentials, sending number, client phone numbers and consent/opt-out handling would need to be configured before production use.
