@@ -43,4 +43,8 @@ create policy "clients see own documents" on public.documents
       where clients.id = documents.client_id
       and clients.user_id = auth.uid()
     )
+<<<<<<< HEAD
   );
+=======
+  );
+>>>>>>> origin/main
