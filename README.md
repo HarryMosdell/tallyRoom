@@ -20,17 +20,13 @@ You'll need Node 24.11.1 or later, a GitHub account and a free Supabase account.
 
 3. In your Supabase project, open **SQL Editor**, create a new query, paste in the contents of `setup.sql` and run it.
 
-4. Copy .env.example to .env.local and configure the five environment variables below. The Supabase values are available under Project       Settings > API Keys. Obtain your Resend API key from Resend and generate your own CRON_SECRET.
+4. Copy `.env.example` to `.env.local` and configure the five environment variables:
 
---NEXT_PUBLIC_SUPABASE_URL: Your Supabase project URL.
-
---NEXT_PUBLIC_SUPABASE_ANON_KEY: Your Supabase publishable key.
-
---SUPABASE_SERVICE_ROLE_KEY: Your Supabase secret service-role key.
-
---RESEND_API_KEY: Your Resend API key for sending emails.
-
---CRON_SECRET: A randomly generated secret used to authenticate requests to the overdue-reminders API.
+- `NEXT_PUBLIC_SUPABASE_URL`: Your Supabase project URL.
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY`: Your Supabase publishable key.
+- `SUPABASE_SERVICE_ROLE_KEY`: Your Supabase secret service-role key.
+- `RESEND_API_KEY`: Your Resend API key.
+- `CRON_SECRET`: A randomly generated secret used to authenticate reminder requests.
    
 5. Create the test clients and their documents:
 
@@ -76,6 +72,7 @@ setup.sql         database tables and access rules
 ## Contact
 
 Priya Shah, Operations Manager at the firm.
+
 
 ## Automatic Email Reminders
 
