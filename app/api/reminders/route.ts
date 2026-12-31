@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { sendEmail } from "@/lib/email";
 
-export async function POST(request: Request) {
+ async function runReminders(request: Request) {
   const secret = process.env.CRON_SECRET;
 
   if (!secret || request.headers.get("authorization") !== `Bearer ${secret}`) {
@@ -102,4 +102,14 @@ export async function POST(request: Request) {
     documentsFound: documents.length
   });
 
+}
+
+
+
+export async function GET(request: Request) {
+  return runReminders(request);
+}
+
+export async function POST(request: Request) {
+  return runReminders(request);
 }
