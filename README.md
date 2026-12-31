@@ -1,4 +1,3 @@
-
 # Tallyroom
 
 Tallyroom is a client portal for a small accountancy firm. The firm's clients sign in, see the documents the firm needs from them, and which ones are still outstanding.
@@ -21,13 +20,13 @@ You'll need Node 24.11.1 or later, a GitHub account and a free Supabase account.
 
 3. In your Supabase project, open **SQL Editor**, create a new query, paste in the contents of `setup.sql` and run it.
 
-4. Copy `.env.example` to `.env.local` and fill in the five enviroment values from **Project Settings > API Keys** in Supabase:
+4. Copy `.env.example` to `.env.local` and configure the five environment variables:
 
-   - `NEXT_PUBLIC_SUPABASE_URL`: your project URL
-   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`: the publishable (anon) key
-   - `SUPABASE_SERVICE_ROLE_KEY`: the secret (service role) key
-   - `RESEND_API_KEY`: your Resend API key for sending emails.
-   - `CRON_SECRET`: a secret used to authenticate requests to the overdue-reminders API.
+- `NEXT_PUBLIC_SUPABASE_URL`: Your Supabase project URL.
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY`: Your Supabase publishable key.
+- `SUPABASE_SERVICE_ROLE_KEY`: Your Supabase secret service-role key.
+- `RESEND_API_KEY`: Your Resend API key.
+- `CRON_SECRET`: A randomly generated secret used to authenticate reminder requests.
    
 5. Create the test clients and their documents:
 
@@ -73,6 +72,27 @@ setup.sql         database tables and access rules
 ## Contact
 
 Priya Shah, Operations Manager at the firm.
+
+
+## Automatic Email Reminders
+
+The application includes an API endpoint at `/api/reminders` that identifies outstanding documents more than seven days overdue.
+
+The endpoint:
+- Retrieves eligible overdue documents from Supabase.
+- Groups documents by client.
+- Sends reminder emails using Resend.
+- Updates `reminder_sent_at` after successful email delivery to prevent repeat reminders.
+
+A Vercel Cron Job is configured to call the endpoint daily at 09:00 UTC.
+
+The endpoint supports GET requests for scheduled execution and POST requests for manual testing.
+
+**Production requirements:**
+- A valid Resend API key.
+- A verified sending domain for delivering emails to real clients.
+- A configured `CRON_SECRET` matching the scheduled request authentication.
+
 
 ## SMS Reminder Feasibility
 
