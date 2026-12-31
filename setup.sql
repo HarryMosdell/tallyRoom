@@ -5,7 +5,8 @@ create table if not exists public.clients (
   id uuid primary key default gen_random_uuid(),
   name text not null,
   user_id uuid not null references auth.users(id) on delete cascade,
-  created_at timestamptz not null default now()
+  created_at timestamptz not null default now(),
+  phone_number text
 );
 
 create table if not exists public.documents (
@@ -15,7 +16,8 @@ create table if not exists public.documents (
   doc_type text not null check (doc_type in ('receipt', 'invoice', 'bank_statement')),
   status text not null default 'outstanding' check (status in ('outstanding', 'received')),
   due_date date not null,
-  created_at timestamptz not null default now()
+  created_at timestamptz not null default now(),
+  reminder_sent_at timestamptz default null
 );
 
 grant select on public.clients, public.documents to authenticated;
@@ -29,6 +31,7 @@ create policy "clients see own record" on public.clients
   for select to authenticated
   using (user_id = auth.uid());
 
+
 -- Release 1.4: client businesses split out from user accounts
 drop policy if exists "clients see own documents" on public.documents;
 create policy "clients see own documents" on public.documents
@@ -40,4 +43,8 @@ create policy "clients see own documents" on public.documents
       where clients.id = documents.client_id
       and clients.user_id = auth.uid()
     )
+<<<<<<< HEAD
   );
+=======
+  );
+>>>>>>> origin/main
